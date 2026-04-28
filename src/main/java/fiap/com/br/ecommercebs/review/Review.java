@@ -34,7 +34,8 @@ public class Review {
     private LocalDate reviewDate;
 
     @NotNull
-    @JoinColumn(name = "order")
+    @ManyToOne
+    @JoinColumn(name = "order_id")
     private Order order;
 
 }
