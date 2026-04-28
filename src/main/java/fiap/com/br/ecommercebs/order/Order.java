@@ -40,7 +40,8 @@ public class Order {
     private LocalDate orderDate;
 
     @NotNull
-    @JoinColumn(name = "customer")
+    @JoinColumn(name = "customer_id")
+    @ManyToOne
     private Customer customer;
 
 }
