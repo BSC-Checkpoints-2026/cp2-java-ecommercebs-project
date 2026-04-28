@@ -40,6 +40,7 @@ public class Order {
     private LocalDate orderDate;
 
     @NotNull
+    @JoinColumn(name = "customer")
     private Customer customer;
 
 }
