@@ -34,6 +34,7 @@ public class Review {
     private LocalDate reviewDate;
 
     @NotNull
+    @JoinColumn(name = "order")
     private Order order;
 
 }
