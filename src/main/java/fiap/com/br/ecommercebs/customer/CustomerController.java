@@ -1,4 +1,20 @@
 package fiap.com.br.ecommercebs.customer;
 
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/customers")
+@RequiredArgsConstructor
 public class CustomerController {
+
+    private final CustomerService service;
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public CustomerResponse createCustomer(@RequestBody @Valid CustomerRequest customer) {
+        return service.createCustomer(customer);
+    }
 }
