@@ -1,4 +1,33 @@
 package fiap.com.br.ecommercebs.customer;
 
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
 public class CustomerService {
+
+    private final CustomerRepository repository;
+
+    public CustomerResponse createCustomer(CustomerRequest request) {
+        Customer customer = Customer.builder()
+                .name(request.name())
+                .email(request.email())
+                .cpf(request.cpf())
+                .phone(request.phone())
+                .active(request.active())
+                .build();
+
+        Customer saved = repository.save(customer);
+
+        return new CustomerResponse(
+                saved.getId(),
+                saved.getName(),
+                saved.getEmail(),
+                saved.getCpf(),
+                saved.getPhone(),
+                saved.getActive()
+        );
+    }
+
 }
