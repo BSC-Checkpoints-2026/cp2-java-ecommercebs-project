@@ -19,8 +19,10 @@ public class Customer {
 
     private String name;
 
+    @Column(unique = true)
     private String email;
 
+    @Column(unique = true)
     private String cpf;
 
     private String phone;
