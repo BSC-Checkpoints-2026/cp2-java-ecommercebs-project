@@ -33,4 +33,9 @@ public class OrderController {
         return service.update(id, order);
     }
 
+    @DeleteMapping("{id}")
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+
 }
