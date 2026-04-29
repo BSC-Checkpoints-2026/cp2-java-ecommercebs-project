@@ -24,4 +24,9 @@ public class CustomerController {
     public List<CustomerResponse> findAll() {
         return service.findAll();
     }
+
+    @GetMapping("{id}")
+    public CustomerResponse findById(@PathVariable Long id) {
+        return service.findById(id);
+    }
 }
