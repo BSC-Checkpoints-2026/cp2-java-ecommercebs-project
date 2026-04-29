@@ -42,21 +42,14 @@ public class CustomerService {
     }
 
     public CustomerResponse findById(Long id) {
-        Customer customer = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Customer not found"));
-
+        Customer customer = findCustomerById(id);
         return toResponse(customer);
     }
 
-    public CustomerResponse update(Long id, CustomerRequest request) {
-        Customer customer = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Customer not found"));
+    public CustomerResponse update(Long id, Customer newCustomer) {
+        Customer customer = findCustomerById(id);
 
-        customer.setName(request.name());
-        customer.setEmail(request.email());
-        customer.setCpf(request.cpf());
-        customer.setPhone(request.phone());
-        customer.setActive(request.active());
+        newCustomer.setId(id);
 
         return toResponse(repository.save(customer));
     }
