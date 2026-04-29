@@ -31,7 +31,7 @@ public class CustomerController {
     }
 
     @PutMapping("{id}")
-    public CustomerResponse update(@PathVariable Long id, @RequestBody @Valid CustomerRequest customer) {
+    public CustomerResponse update(@PathVariable Long id, @RequestBody @Valid Customer customer) {
         return service.update(id, customer);
     }
 
