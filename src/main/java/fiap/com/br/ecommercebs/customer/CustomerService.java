@@ -70,6 +70,13 @@ public class CustomerService {
                 .toList();
     }
 
+    public List<CustomerResponse> findByStatus(Boolean active) {
+        return repository.findByActive(active)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
     private CustomerResponse toResponse(Customer customer) {
         return new CustomerResponse(
                 customer.getId(),
