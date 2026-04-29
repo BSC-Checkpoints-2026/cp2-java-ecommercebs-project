@@ -5,6 +5,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/customers")
 @RequiredArgsConstructor
@@ -16,5 +18,10 @@ public class CustomerController {
     @ResponseStatus(HttpStatus.CREATED)
     public CustomerResponse createCustomer(@RequestBody @Valid CustomerRequest customer) {
         return service.createCustomer(customer);
+    }
+
+    @GetMapping
+    public List<CustomerResponse> findAll() {
+        return service.findAll();
     }
 }
