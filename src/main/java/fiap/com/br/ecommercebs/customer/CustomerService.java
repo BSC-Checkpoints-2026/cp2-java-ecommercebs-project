@@ -39,6 +39,13 @@ public class CustomerService {
                 .toList();
     }
 
+    public CustomerResponse findById(Long id) {
+        Customer customer = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Customer not found"));
+
+        return toResponse(customer);
+    }
+
     private CustomerResponse toResponse(Customer customer) {
         return new CustomerResponse(
                 customer.getId(),
