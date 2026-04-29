@@ -23,4 +23,9 @@ public class OrderController {
         return service.findAll();
     }
 
+    @GetMapping("{id}")
+    public OrderResponse findById(@PathVariable Long id) {
+        return service.findById(id);
+    }
+
 }
