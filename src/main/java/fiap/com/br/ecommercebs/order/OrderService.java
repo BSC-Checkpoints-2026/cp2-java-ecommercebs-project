@@ -64,6 +64,11 @@ public class OrderService {
         return toResponse(repository.save(order));
     }
 
+    public void delete(Long id) {
+        Order order = findOrderById(id);
+        repository.delete(order);
+    }
+
     private OrderResponse toResponse(Order order) {
         return new OrderResponse(
                 order.getId(),
