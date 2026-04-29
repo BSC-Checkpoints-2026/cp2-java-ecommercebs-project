@@ -28,4 +28,9 @@ public class OrderController {
         return service.findById(id);
     }
 
+    @PutMapping("{id}")
+    public OrderResponse update(@PathVariable Long id, @RequestBody @Valid OrderRequest order) {
+        return service.update(id, order);
+    }
+
 }
