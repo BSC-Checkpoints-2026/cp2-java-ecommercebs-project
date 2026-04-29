@@ -40,4 +40,14 @@ public class CustomerController {
     public void delete(@PathVariable Long id) {
         service.delete(id);
     }
+
+    @GetMapping("/search")
+    public List<CustomerResponse> searchByName(@RequestParam String name) {
+        return service.searchByName(name);
+    }
+
+    @GetMapping("/status")
+    public List<CustomerResponse> findByStatus(@RequestParam Boolean active) {
+        return service.findByStatus(active);
+    }
 }
