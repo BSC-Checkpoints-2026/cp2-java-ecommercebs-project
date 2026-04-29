@@ -46,6 +46,11 @@ public class OrderService {
                 .toList();
     }
 
+    public OrderResponse findById(Long id) {
+        Order order = findOrderById(id);
+        return toResponse(order);
+    }
+
     private OrderResponse toResponse(Order order) {
         return new OrderResponse(
                 order.getId(),
@@ -60,6 +65,14 @@ public class OrderService {
 
     private Customer findCustomerById(Long id) {
         return customerRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Customer com id: " + id + " não encontrado!"
+                ));
+    }
+
+    private Order findOrderById(Long id) {
+        return repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Customer com id: " + id + " não encontrado!"
