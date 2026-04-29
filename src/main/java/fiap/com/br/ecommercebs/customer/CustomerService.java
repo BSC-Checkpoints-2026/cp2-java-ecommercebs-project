@@ -1,7 +1,9 @@
 package fiap.com.br.ecommercebs.customer;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -59,6 +61,11 @@ public class CustomerService {
         return toResponse(repository.save(customer));
     }
 
+    public void delete(Long id) {
+        Customer customer = findCustomerById(id);
+        repository.delete(customer);
+    }
+
     private CustomerResponse toResponse(Customer customer) {
         return new CustomerResponse(
                 customer.getId(),
@@ -68,6 +75,15 @@ public class CustomerService {
                 customer.getPhone(),
                 customer.getActive()
         );
+    }
+
+    private Customer findCustomerById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(
+                    () -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Customer com id" + id + "Não encontrado!"
+                    )
+                );
     }
 
 }
