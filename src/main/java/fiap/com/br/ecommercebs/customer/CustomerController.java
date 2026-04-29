@@ -29,4 +29,9 @@ public class CustomerController {
     public CustomerResponse findById(@PathVariable Long id) {
         return service.findById(id);
     }
+
+    @PutMapping("{id}")
+    public CustomerResponse update(@PathVariable Long id, @RequestBody @Valid CustomerRequest customer) {
+        return service.update(id, customer);
+    }
 }
