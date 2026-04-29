@@ -63,6 +63,13 @@ public class CustomerService {
         repository.delete(customer);
     }
 
+    public List<CustomerResponse> searchByName(String name) {
+        return repository.findByNameContainingIgnoreCase(name)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
     private CustomerResponse toResponse(Customer customer) {
         return new CustomerResponse(
                 customer.getId(),
