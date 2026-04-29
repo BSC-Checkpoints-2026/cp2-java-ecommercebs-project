@@ -46,10 +46,14 @@ public class CustomerService {
         return toResponse(customer);
     }
 
-    public CustomerResponse update(Long id, Customer newCustomer) {
+    public CustomerResponse update(Long id, CustomerRequest request) {
         Customer customer = findCustomerById(id);
 
-        newCustomer.setId(id);
+        customer.setName(request.name());
+        customer.setEmail(request.email());
+        customer.setCpf(request.cpf());
+        customer.setPhone(request.phone());
+        customer.setActive(request.active());
 
         return toResponse(repository.save(customer));
     }
