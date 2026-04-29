@@ -3,6 +3,8 @@ package fiap.com.br.ecommercebs.customer;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class CustomerService {
@@ -27,6 +29,24 @@ public class CustomerService {
                 saved.getCpf(),
                 saved.getPhone(),
                 saved.getActive()
+        );
+    }
+
+    public List<CustomerResponse> findAll() {
+        return repository.findAll()
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    private CustomerResponse toResponse(Customer customer) {
+        return new CustomerResponse(
+                customer.getId(),
+                customer.getName(),
+                customer.getEmail(),
+                customer.getCpf(),
+                customer.getPhone(),
+                customer.getActive()
         );
     }
 
