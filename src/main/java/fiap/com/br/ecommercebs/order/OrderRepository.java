@@ -1,4 +1,6 @@
 package fiap.com.br.ecommercebs.order;
 
-public interface OrderRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface OrderRepository extends JpaRepository<Long, Order> {
 }
