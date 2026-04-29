@@ -78,7 +78,7 @@ public class CustomerService {
         return repository.findById(id)
                 .orElseThrow(
                     () -> new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "Customer com id" + id + "Não encontrado!"
+                    HttpStatus.NOT_FOUND, "Customer com id: " + id + " Não encontrado!"
                     )
                 );
     }
