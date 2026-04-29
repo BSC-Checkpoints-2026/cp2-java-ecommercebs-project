@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class OrderService {
@@ -34,6 +36,25 @@ public class OrderService {
                 saved.getOrderDate(),
                 saved.getCustomer().getId(),
                 saved.getCustomer().getName()
+        );
+    }
+
+    public List<OrderResponse> findAll() {
+        return repository.findAll()
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    private OrderResponse toResponse(Order order) {
+        return new OrderResponse(
+                order.getId(),
+                order.getDescription(),
+                order.getTotalAmount(),
+                order.getStatus(),
+                order.getOrderDate(),
+                order.getCustomer().getId(),
+                order.getCustomer().getName()
         );
     }
 
