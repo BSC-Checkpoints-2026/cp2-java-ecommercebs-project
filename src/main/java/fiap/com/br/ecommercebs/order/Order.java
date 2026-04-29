@@ -25,24 +25,17 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank
     private String description;
 
-    @NotNull
-    @Positive
     private Double totalAmount;
 
-    @NotNull
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
 
-    @NotNull
-    @PastOrPresent
     private LocalDate orderDate;
 
-    @NotNull
-    @JoinColumn(name = "customer_id")
     @ManyToOne
+    @JoinColumn(name = "customer_id")
     private Customer customer;
 
 }
