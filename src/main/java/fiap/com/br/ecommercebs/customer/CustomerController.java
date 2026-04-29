@@ -34,4 +34,9 @@ public class CustomerController {
     public CustomerResponse update(@PathVariable Long id, @RequestBody @Valid CustomerRequest customer) {
         return service.update(id, customer);
     }
+
+    @DeleteMapping("{id}")
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
 }
