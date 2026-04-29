@@ -51,6 +51,19 @@ public class OrderService {
         return toResponse(order);
     }
 
+    public OrderResponse update(Long id, OrderRequest request) {
+        Order order = findOrderById(id);
+        Customer customer = findCustomerById(request.customerId());
+
+        order.setDescription(request.description());
+        order.setTotalAmount(request.totalAmount());
+        order.setStatus(request.status());
+        order.setOrderDate(request.orderDate());
+        order.setCustomer(customer);
+
+        return toResponse(repository.save(order));
+    }
+
     private OrderResponse toResponse(Order order) {
         return new OrderResponse(
                 order.getId(),
