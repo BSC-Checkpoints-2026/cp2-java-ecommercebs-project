@@ -71,6 +71,10 @@ public class OrderService {
                 .map(this::toResponse);
     }
 
+    public List<OrderSummary> getSummary() {
+        return repository.findAllBy();
+    }
+
     private OrderResponse toResponse(Order order) {
         return new OrderResponse(
                 order.getId(),

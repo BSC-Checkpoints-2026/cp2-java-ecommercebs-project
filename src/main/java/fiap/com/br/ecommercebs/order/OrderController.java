@@ -55,4 +55,9 @@ public class OrderController {
     ) {
         return service.findByDescription(description, pageable);
     }
+
+    @GetMapping("/summary")
+    public List<OrderSummary> summary() {
+        return service.getSummary();
+    }
 }
