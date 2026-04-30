@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ReviewService {
@@ -31,6 +33,23 @@ public class ReviewService {
                 saved.getComment(),
                 saved.getReviewDate(),
                 saved.getOrder().getId()
+        );
+    }
+
+    public List<ReviewResponse> findAll() {
+        return repository.findAll()
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    private ReviewResponse toResponse(Review review) {
+        return new ReviewResponse(
+                review.getId(),
+                review.getRating(),
+                review.getComment(),
+                review.getReviewDate(),
+                review.getOrder().getId()
         );
     }
 
