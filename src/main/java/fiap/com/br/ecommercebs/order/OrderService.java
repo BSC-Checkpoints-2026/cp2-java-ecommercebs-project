@@ -69,6 +69,10 @@ public class OrderService {
         repository.delete(order);
     }
 
+    public List<OrderResponse> findByStatus(OrderStatus status) {
+        return repository.findByStatus(status).stream().map(this::toResponse).toList();
+    }
+
     private OrderResponse toResponse(Order order) {
         return new OrderResponse(
                 order.getId(),
