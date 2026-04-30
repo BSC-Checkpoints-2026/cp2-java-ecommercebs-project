@@ -73,6 +73,13 @@ public class OrderService {
         return repository.findByStatus(status).stream().map(this::toResponse).toList();
     }
 
+    public List<OrderResponse> findByDescription(String description) {
+        return repository.findByDescription(description)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
     private OrderResponse toResponse(Order order) {
         return new OrderResponse(
                 order.getId(),
