@@ -23,4 +23,9 @@ public class ReviewController {
         return service.findAll();
     }
 
+    @GetMapping("{id}")
+    public ReviewResponse findById(@PathVariable Long id) {
+        return service.findById(id);
+    }
+
 }
