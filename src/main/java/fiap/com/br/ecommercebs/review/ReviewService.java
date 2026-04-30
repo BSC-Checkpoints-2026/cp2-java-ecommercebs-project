@@ -42,6 +42,18 @@ public class ReviewService {
         return toResponse(review);
     }
 
+    public ReviewResponse update(ReviewRequest request, Long id) {
+        Review review = findReviewById(id);
+        Order order = findOrderById(id);
+
+        review.setRating(request.rating());
+        review.setComment(request.comment());
+        review.setReviewDate(request.reviewDate());
+        review.setOrder(order);
+
+        return toResponse(repository.save(review));
+    }
+
     private ReviewResponse toResponse(Review review) {
         return new ReviewResponse(
                 review.getId(),
