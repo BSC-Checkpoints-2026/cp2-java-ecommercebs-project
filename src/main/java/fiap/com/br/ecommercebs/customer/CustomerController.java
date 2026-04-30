@@ -2,10 +2,10 @@ package fiap.com.br.ecommercebs.customer;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/customers")
@@ -21,8 +21,8 @@ public class CustomerController {
     }
 
     @GetMapping
-    public List<CustomerResponse> findAll() {
-        return service.findAll();
+    public Page<CustomerResponse> findAll(Pageable pageable) {
+        return service.findAll(pageable);
     }
 
     @GetMapping("{id}")
@@ -42,12 +42,18 @@ public class CustomerController {
     }
 
     @GetMapping("/search")
-    public List<CustomerResponse> searchByName(@RequestParam String name) {
-        return service.searchByName(name);
+    public Page<CustomerResponse> searchByName(
+            @RequestParam String name,
+            Pageable pageable
+    ) {
+        return service.searchByName(name, pageable);
     }
 
     @GetMapping("/status")
-    public List<CustomerResponse> findByStatus(@RequestParam Boolean active) {
-        return service.findByStatus(active);
+    public Page<CustomerResponse> findByStatus(
+            @RequestParam Boolean active,
+            Pageable pageable
+    ) {
+        return service.findByStatus(active, pageable);
     }
 }

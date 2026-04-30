@@ -1,11 +1,11 @@
 package fiap.com.br.ecommercebs.customer;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -27,12 +27,11 @@ public class CustomerService {
         return toResponse(saved);
     }
 
-    public List<CustomerResponse> findAll() {
-        return repository.findAll()
-                .stream()
-                .map(this::toResponse)
-                .toList();
+    public Page<CustomerResponse> findAll(Pageable pageable) {
+        return repository.findAll(pageable)
+                .map(this::toResponse);
     }
+
 
     public CustomerResponse findById(Long id) {
         Customer customer = findCustomerById(id);
@@ -56,18 +55,14 @@ public class CustomerService {
         repository.delete(customer);
     }
 
-    public List<CustomerResponse> searchByName(String name) {
-        return repository.findByNameContainingIgnoreCase(name)
-                .stream()
-                .map(this::toResponse)
-                .toList();
+    public Page<CustomerResponse> searchByName(String name, Pageable pageable) {
+        return repository.findByNameContainingIgnoreCase(name, pageable)
+                .map(this::toResponse);
     }
 
-    public List<CustomerResponse> findByStatus(Boolean active) {
-        return repository.findByActive(active)
-                .stream()
-                .map(this::toResponse)
-                .toList();
+    public Page<CustomerResponse> findByStatus(Boolean active, Pageable pageable) {
+        return repository.findByActive(active, pageable)
+                .map(this::toResponse);
     }
 
     private CustomerResponse toResponse(Customer customer) {
