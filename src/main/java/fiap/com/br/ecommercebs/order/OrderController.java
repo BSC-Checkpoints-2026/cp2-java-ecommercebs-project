@@ -38,4 +38,8 @@ public class OrderController {
         service.delete(id);
     }
 
+    @GetMapping("status")
+    public List<OrderResponse> findByStatus(@RequestParam OrderStatus status) {
+        return service.findByStatus(status);
+    }
 }
