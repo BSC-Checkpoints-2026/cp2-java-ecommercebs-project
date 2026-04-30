@@ -42,4 +42,9 @@ public class OrderController {
     public List<OrderResponse> findByStatus(@RequestParam OrderStatus status) {
         return service.findByStatus(status);
     }
+
+    @GetMapping("description")
+    public List<OrderResponse> findByDescription(@RequestParam String description) {
+        return service.findByDescription(description);
+    }
 }
