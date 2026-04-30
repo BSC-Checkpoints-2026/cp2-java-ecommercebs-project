@@ -27,13 +27,7 @@ public class ReviewService {
 
         Review saved = repository.save(review);
 
-        return new ReviewResponse(
-                saved.getId(),
-                saved.getRating(),
-                saved.getComment(),
-                saved.getReviewDate(),
-                saved.getOrder().getId()
-        );
+        return toResponse(saved);
     }
 
     public List<ReviewResponse> findAll() {
@@ -41,6 +35,11 @@ public class ReviewService {
                 .stream()
                 .map(this::toResponse)
                 .toList();
+    }
+
+    public ReviewResponse findById(Long id) {
+        Review review = findReviewById(id);
+        return toResponse(review);
     }
 
     private ReviewResponse toResponse(Review review) {
@@ -55,6 +54,14 @@ public class ReviewService {
 
     private Order findOrderById(Long id) {
         return orderRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Customer com id: " + id + " não encontrado!"
+                ));
+    }
+
+    private Review findReviewById(Long id) {
+        return repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Customer com id: " + id + " não encontrado!"
