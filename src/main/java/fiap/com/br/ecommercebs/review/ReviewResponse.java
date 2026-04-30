@@ -9,6 +9,6 @@ public record ReviewResponse(
     Integer rating,
     String comment,
     LocalDate reviewDate,
-    Order orderId
+    Long orderId
 ) {
 }
