@@ -28,15 +28,7 @@ public class OrderService {
 
         Order saved = repository.save(order);
 
-        return new OrderResponse(
-                saved.getId(),
-                saved.getDescription(),
-                saved.getTotalAmount(),
-                saved.getStatus(),
-                saved.getOrderDate(),
-                saved.getCustomer().getId(),
-                saved.getCustomer().getName()
-        );
+        return toResponse(saved);
     }
 
     public List<OrderResponse> findAll() {

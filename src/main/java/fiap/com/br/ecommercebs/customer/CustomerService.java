@@ -24,14 +24,7 @@ public class CustomerService {
 
         Customer saved = repository.save(customer);
 
-        return new CustomerResponse(
-                saved.getId(),
-                saved.getName(),
-                saved.getEmail(),
-                saved.getCpf(),
-                saved.getPhone(),
-                saved.getActive()
-        );
+        return toResponse(saved);
     }
 
     public List<CustomerResponse> findAll() {
