@@ -28,4 +28,8 @@ public class ReviewController {
         return service.findById(id);
     }
 
+    @PutMapping("{id}")
+    public ReviewResponse update(@RequestBody @Valid ReviewRequest review, @PathVariable Long id) {
+        return service.update(review, id);
+    }
 }
