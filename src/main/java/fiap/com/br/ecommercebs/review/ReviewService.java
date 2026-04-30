@@ -59,6 +59,20 @@ public class ReviewService {
         repository.delete(review);
     }
 
+    public List<ReviewResponse> findByRating(Integer rating) {
+        return repository.findByRating(rating)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    public List<ReviewResponse> findByOrderId(Long orderId) {
+        return repository.findByOrderId(orderId)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
     private ReviewResponse toResponse(Review review) {
         return new ReviewResponse(
                 review.getId(),
