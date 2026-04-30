@@ -37,4 +37,14 @@ public class ReviewController {
     public void delete(@PathVariable Long id) {
         service.delete(id);
     }
+
+    @GetMapping("/rating")
+    public List<ReviewResponse> findByRating(@RequestParam Integer rating) {
+        return service.findByRating(rating);
+    }
+
+    @GetMapping("/order/{orderId}")
+    public List<ReviewResponse> findByOrderId(@PathVariable Long orderId) {
+        return service.findByOrderId(orderId);
+    }
 }
