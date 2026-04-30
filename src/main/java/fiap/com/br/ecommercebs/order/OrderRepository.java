@@ -2,11 +2,12 @@ package fiap.com.br.ecommercebs.order;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface OrderRepository extends JpaRepository<Order, Long> {
 
-     List<Order> findByStatus(OrderStatus status);
+     Page<Order> findByStatus(OrderStatus status, Pageable pageable);
 
-     List<Order> findByDescription(String description);
+     Page<Order> findByDescriptionContainingIgnoreCase(String description, Pageable pageable);
 }

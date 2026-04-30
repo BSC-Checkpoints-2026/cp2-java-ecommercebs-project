@@ -6,6 +6,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -31,11 +33,9 @@ public class OrderService {
         return toResponse(saved);
     }
 
-    public List<OrderResponse> findAll() {
-        return repository.findAll()
-                .stream()
-                .map(this::toResponse)
-                .toList();
+    public Page<OrderResponse> findAll(Pageable pageable) {
+        return repository.findAll(pageable)
+                .map(this::toResponse);
     }
 
     public OrderResponse findById(Long id) {
@@ -61,15 +61,14 @@ public class OrderService {
         repository.delete(order);
     }
 
-    public List<OrderResponse> findByStatus(OrderStatus status) {
-        return repository.findByStatus(status).stream().map(this::toResponse).toList();
+    public Page<OrderResponse> findByStatus(OrderStatus status, Pageable pageable) {
+        return repository.findByStatus(status, pageable)
+                .map(this::toResponse);
     }
 
-    public List<OrderResponse> findByDescription(String description) {
-        return repository.findByDescription(description)
-                .stream()
-                .map(this::toResponse)
-                .toList();
+    public Page<OrderResponse> findByDescription(String description, Pageable pageable) {
+        return repository.findByDescriptionContainingIgnoreCase(description, pageable)
+                .map(this::toResponse);
     }
 
     private OrderResponse toResponse(Order order) {

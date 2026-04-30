@@ -3,6 +3,8 @@ package fiap.com.br.ecommercebs.order;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -19,8 +21,8 @@ public class OrderController {
     }
 
     @GetMapping
-    public List<OrderResponse> findAll() {
-        return service.findAll();
+    public Page<OrderResponse> findAll(Pageable pageable) {
+        return service.findAll(pageable);
     }
 
     @GetMapping("{id}")
@@ -38,13 +40,19 @@ public class OrderController {
         service.delete(id);
     }
 
-    @GetMapping("status")
-    public List<OrderResponse> findByStatus(@RequestParam OrderStatus status) {
-        return service.findByStatus(status);
+    @GetMapping("/status")
+    public Page<OrderResponse> findByStatus(
+            @RequestParam OrderStatus status,
+            Pageable pageable
+    ) {
+        return service.findByStatus(status, pageable);
     }
 
-    @GetMapping("description")
-    public List<OrderResponse> findByDescription(@RequestParam String description) {
-        return service.findByDescription(description);
+    @GetMapping("/search")
+    public Page<OrderResponse> findByDescription(
+            @RequestParam String description,
+            Pageable pageable
+    ) {
+        return service.findByDescription(description, pageable);
     }
 }
