@@ -1,0 +1,210 @@
+{
+  "_type": "export",
+  "__export_format": 5,
+  "__export_date": "2026-04-30T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v12.4.0",
+  "resources": [
+    {
+      "_id": "wrk_ecommerceBS",
+      "_type": "workspace",
+      "name": "ecommerceBS",
+      "description": ""
+    },
+
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_ecommerceBS",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080"
+      }
+    },
+
+
+    {
+      "_id": "req_customer_create",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "CreateCustomer",
+      "method": "POST",
+      "url": "{{ base_url }}/customers",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Moises Barsoti\",\n  \"email\": \"moises.barsot2@email.com\",\n  \"cpf\": \"123.456.789-10\",\n  \"phone\": \"(11) 98765-4321\",\n  \"active\": true\n}"
+      }
+    },
+    {
+      "_id": "req_customer_all",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "FindAll",
+      "method": "GET",
+      "url": "{{ base_url }}/customers?page=0&size=5&sort=name,asc"
+    },
+    {
+      "_id": "req_customer_by_id",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "FindById",
+      "method": "GET",
+      "url": "{{ base_url }}/customers/1"
+    },
+    {
+      "_id": "req_customer_update",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "Update",
+      "method": "PUT",
+      "url": "{{ base_url }}/customers/1"
+    },
+    {
+      "_id": "req_customer_delete",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "Delete",
+      "method": "DELETE",
+      "url": "{{ base_url }}/customers/1"
+    },
+    {
+      "_id": "req_customer_search",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "SearchByName",
+      "method": "GET",
+      "url": "{{ base_url }}/customers/search?name=moises&page=0&size=5"
+    },
+    {
+      "_id": "req_customer_status",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "FindByActive",
+      "method": "GET",
+      "url": "{{ base_url }}/customers/status?active=true&page=0&size=5"
+    },
+
+
+    {
+      "_id": "req_order_create",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "CreateOrder",
+      "method": "POST",
+      "url": "{{ base_url }}/orders"
+    },
+    {
+      "_id": "req_order_all",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "FindAll Orders",
+      "method": "GET",
+      "url": "{{ base_url }}/orders?page=0&size=10&sort=orderDate,desc"
+    },
+    {
+      "_id": "req_order_by_id",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "FindById",
+      "method": "GET",
+      "url": "{{ base_url }}/orders/1"
+    },
+    {
+      "_id": "req_order_update",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "Update",
+      "method": "PUT",
+      "url": "{{ base_url }}/orders/1"
+    },
+    {
+      "_id": "req_order_delete",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "Delete",
+      "method": "DELETE",
+      "url": "{{ base_url }}/orders/1"
+    },
+    {
+      "_id": "req_order_description",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "FindByDescription",
+      "method": "GET",
+      "url": "{{ base_url }}/orders/search?description=notebook&page=0&size=10"
+    },
+    {
+      "_id": "req_order_status",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "FindByStatus",
+      "method": "GET",
+      "url": "{{ base_url }}/orders/status?status=Entregue&page=0&size=10"
+    },
+    {
+      "_id": "req_order_summary",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "Summary",
+      "method": "GET",
+      "url": "{{ base_url }}/orders/summary"
+    },
+
+
+    {
+      "_id": "req_review_create",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "Create Review",
+      "method": "POST",
+      "url": "{{ base_url }}/reviews"
+    },
+    {
+      "_id": "req_review_all",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "FindAll",
+      "method": "GET",
+      "url": "{{ base_url }}/reviews?page=0&size=10&sort=rating,desc"
+    },
+    {
+      "_id": "req_review_by_id",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "FindById",
+      "method": "GET",
+      "url": "{{ base_url }}/reviews/1"
+    },
+    {
+      "_id": "req_review_update",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "Update",
+      "method": "PUT",
+      "url": "{{ base_url }}/reviews/1"
+    },
+    {
+      "_id": "req_review_delete",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "Delete",
+      "method": "DELETE",
+      "url": "{{ base_url }}/reviews/1"
+    },
+    {
+      "_id": "req_review_rating",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "FindByRating",
+      "method": "GET",
+      "url": "{{ base_url }}/reviews/rating?rating=5&page=0&size=10"
+    },
+    {
+      "_id": "req_review_order",
+      "_type": "request",
+      "parentId": "wrk_ecommerceBS",
+      "name": "FindByOrderId",
+      "method": "GET",
+      "url": "{{ base_url }}/reviews/order/1?page=0&size=10"
+    }
+  ]
+}

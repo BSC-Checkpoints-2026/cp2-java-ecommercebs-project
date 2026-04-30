@@ -1,0 +1,654 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: ecommerceBS
+meta:
+  id: wrk_f8775007b24549b59f6482078aa39e71
+  created: 1777415566417
+  modified: 1777415566417
+  description: ""
+collection:
+  - name: Customer
+    meta:
+      id: fld_65cf998ab24740c3a227350ce4a5ccd3
+      created: 1777415574995
+      modified: 1777524454718
+      sortKey: -1777415574996
+      description: ""
+    children:
+      - url: http://localhost:8080/customers
+        name: CreateCustomer
+        meta:
+          id: req_8611ea3091934ff7b3d8069d01638b20
+          created: 1777415614291
+          modified: 1777477769366
+          isPrivate: false
+          description: ""
+          sortKey: -1777415617515
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Moises Barsoti",
+              "email": "moises.barsot2@email.com",
+              "cpf": "123.456.789-10",
+              "phone": "(11) 98765-4321",
+              "active": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/customers?page=0&size=5&sort=name,asc
+        name: FindAll
+        meta:
+          id: req_44b979a4a9664f338c16507b516b7408
+          created: 1777477753113
+          modified: 1777523573935
+          isPrivate: false
+          description: ""
+          sortKey: -1777415617615
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/customers/1
+        name: FindById
+        meta:
+          id: req_30317c3a6113451e876ac48e3ff02c43
+          created: 1777478912709
+          modified: 1777480297398
+          isPrivate: false
+          description: ""
+          sortKey: -1777415617715
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/customers/1
+        name: Update
+        meta:
+          id: req_993306021fe8493d9620638081b82647
+          created: 1777480227577
+          modified: 1777480269980
+          isPrivate: false
+          description: ""
+          sortKey: -1777415617815
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Moises",
+              "email": "moises.barsot2@email.com",
+              "cpf": "123.456.789-10",
+              "phone": "(11) 98765-4321",
+              "active": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/customers/1
+        name: Delete
+        meta:
+          id: req_c3a33e527d184692b27ad281e7544aa7
+          created: 1777483425534
+          modified: 1777483442352
+          isPrivate: false
+          description: ""
+          sortKey: -1777415617915
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - name: filters
+        meta:
+          id: fld_23ed6de6671a4cf288106d40af188a96
+          created: 1777517458219
+          modified: 1777517458219
+          sortKey: -1777517458219
+          description: ""
+        children:
+          - url: http://localhost:8080/customers/search?name=moises&page=0&size=5
+            name: SearchByName
+            meta:
+              id: req_d1da7011c8334791941a7464d8104ca6
+              created: 1777493022659
+              modified: 1777523592469
+              isPrivate: false
+              description: ""
+              sortKey: -1777517468545
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.4.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8080/customers/status?active=true&page=0&size=5
+            name: FindByActive
+            meta:
+              id: req_01c299749bda4619a03f5fcca7f12d86
+              created: 1777517573466
+              modified: 1777523617580
+              isPrivate: false
+              description: ""
+              sortKey: -1777515807236
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.4.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+  - name: Order
+    meta:
+      id: fld_c26094ae21f948a0847807435eecaa28
+      created: 1777500332429
+      modified: 1777500368535
+      sortKey: -1777500332429
+      description: ""
+    children:
+      - url: http://localhost:8080/orders
+        name: CreateOrder
+        meta:
+          id: req_0fd2ded94cf44e1aaa0f2132ca6d73e2
+          created: 1777500352348
+          modified: 1777501593684
+          isPrivate: false
+          description: ""
+          sortKey: -1777500370994
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "description": "Notebook",
+              "totalAmount": 5500.00,
+              "status": "Entregue",
+              "orderDate": "2026-04-29",
+              "customerId": 1
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/orders?page=0&size=10&sort=orderDate,desc
+        name: findAll
+        meta:
+          id: req_40859c25b3e940e0bc669855378492a7
+          created: 1777502975469
+          modified: 1777524487975
+          isPrivate: false
+          description: ""
+          sortKey: -1777502975469
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/orders/1
+        name: FindById
+        meta:
+          id: req_06cdbc4499d948798d9fee5a68433455
+          created: 1777503505354
+          modified: 1777503516652
+          isPrivate: false
+          description: ""
+          sortKey: -1777502975569
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/orders/1
+        name: Update
+        meta:
+          id: req_dc3f3f6595cb40cf83ef8d1aa1555f70
+          created: 1777504462502
+          modified: 1777504972028
+          isPrivate: false
+          description: ""
+          sortKey: -1777504462502
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "description": "Notebook Gamer Atualizado",
+              "totalAmount": 6200.00,
+              "status": "Processando",
+              "orderDate": "2026-04-29",
+              "customerId": 1
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/orders/1
+        name: New Request
+        meta:
+          id: req_c9219d1a05db4f23b5417d3e20ffef63
+          created: 1777505659449
+          modified: 1777505674142
+          isPrivate: false
+          description: ""
+          sortKey: -1777504462602
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - name: filters
+        meta:
+          id: fld_687eb7134b2743ea9edd3c907fd8383f
+          created: 1777514135308
+          modified: 1777514149004
+          sortKey: -1777514135308
+          description: ""
+        children:
+          - url: http://localhost:8080/orders/search?description=notebook&page=0&size=10
+            name: FindByDescription
+            meta:
+              id: req_99f96f448cbd4a14a08b0bf2a8ef3d81
+              created: 1777514141021
+              modified: 1777524495639
+              isPrivate: false
+              description: ""
+              sortKey: -1777514141021
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.4.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8080/orders/status?status=Entregue&page=0&size=10
+            name: FindByStatus
+            meta:
+              id: req_8dcd47a5610b42e097bb37c17e4a749d
+              created: 1777514145927
+              modified: 1777524500314
+              isPrivate: false
+              description: ""
+              sortKey: -1777514145927
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.4.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: summary
+        meta:
+          id: fld_5a3b7a5dda10475fa315502cf3d3eb74
+          created: 1777524940845
+          modified: 1777524940845
+          sortKey: -1777524940845
+          description: ""
+        children:
+          - url: http://localhost:8080/orders/summary
+            name: FindAllBy
+            meta:
+              id: req_f41ca625a65f40bfa6b9783308e0e9e9
+              created: 1777524947105
+              modified: 1777525004647
+              isPrivate: false
+              description: ""
+              sortKey: -1777524947105
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.4.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+  - name: Review
+    meta:
+      id: fld_e766eeb1da9148c0b88f82cf903b99c0
+      created: 1777517827650
+      modified: 1777517827650
+      sortKey: -1777517827650
+      description: ""
+    children:
+      - url: http://localhost:8080/reviews
+        name: Create
+        meta:
+          id: req_93d399072fc74b349f943cfbf562fc96
+          created: 1777517877769
+          modified: 1777517918913
+          isPrivate: false
+          description: ""
+          sortKey: -1777517877769
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "rating": 5,
+              "comment": "Entrega rápida e produto em perfeito estado",
+              "reviewDate": "2026-04-29",
+              "orderId": 1
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/reviews?page=0&size=10&sort=rating,desc
+        name: FindAll
+        meta:
+          id: req_531aaff98cdd4200b25537afcd1b1be9
+          created: 1777518650374
+          modified: 1777525522596
+          isPrivate: false
+          description: ""
+          sortKey: -1777518650374
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/reviews/1
+        name: FindById
+        meta:
+          id: req_9470641505644bfeb39186b98e5f17b4
+          created: 1777519277904
+          modified: 1777519892970
+          isPrivate: false
+          description: ""
+          sortKey: -1777519277904
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/reviews/1
+        name: Update
+        meta:
+          id: req_b10435842b2c4d418c39c0f292fd4da9
+          created: 1777519901367
+          modified: 1777520584290
+          isPrivate: false
+          description: ""
+          sortKey: -1777518964139
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "rating": 5,
+              "comment": "Entrega rápida e produto em perfeito estado",
+              "reviewDate": "2026-04-29",
+              "orderId": 1
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/reviews/1
+        name: Delete
+        meta:
+          id: req_9b23027ba6774e508eb8155346addd74
+          created: 1777520593050
+          modified: 1777520612834
+          isPrivate: false
+          description: ""
+          sortKey: -1777520593050
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/12.4.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - name: filters
+        meta:
+          id: fld_b41dc066374641ea97128cd9cd64f10d
+          created: 1777521309526
+          modified: 1777521309526
+          sortKey: -1777521309526
+          description: ""
+        children:
+          - url: http://localhost:8080/reviews/rating?rating=5&page=0&size=10
+            name: FindByRating
+            meta:
+              id: req_77214970b8094eabaff9e9d835d72ea0
+              created: 1777521313443
+              modified: 1777525560155
+              isPrivate: false
+              description: ""
+              sortKey: -1777521313443
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.4.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8080/reviews/order/1?page=0&size=10
+            name: FindByOrderId
+            meta:
+              id: req_e215c9ea748a4a1f9b9c136af558a5df
+              created: 1777521352724
+              modified: 1777525571432
+              isPrivate: false
+              description: ""
+              sortKey: -1777521352724
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.4.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_9925b55cb004930f4dce42bc0e97c3423601a6aa
+    created: 1777415566425
+    modified: 1777415566425
+environments:
+  name: Base Environment
+  meta:
+    id: env_9925b55cb004930f4dce42bc0e97c3423601a6aa
+    created: 1777415566422
+    modified: 1777415566422
+    isPrivate: false
