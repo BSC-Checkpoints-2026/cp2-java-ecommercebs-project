@@ -5,9 +5,27 @@ pedidos e avaliações. O sistema possibilita que clientes realizem pedidos e av
 
 ---
 
-## Status do Projeto
+## 📑 Sumário
 
-> **Em desenvolvimento**
+- [🛠️ Tecnologias](#️-tecnologias)  
+- [🗂️ Entidades Modeladas](#️-entidades-modeladas)  
+  - [Customer](#customer)  
+  - [Order](#order)  
+  - [Review](#review)  
+- [🔗 Endpoints](#-endpoints-em-atualização)  
+  - [Customer](#customer-customers)  
+    - [Operações CRUD](#customer-customers)  
+    - [Filtros](#filtros)  
+  - [Order](#order-orders)  
+    - [Operações CRUD](#order-orders)  
+    - [Filtros](#filtros-1)  
+  - [Review](#review-reviews)  
+    - [Operações CRUD](#review-reviews)  
+    - [Filtros](#filtros-2)  
+- [📄 Paginação e Ordenação](#-paginação-e-ordenação)  
+- [🔍 Projeção](#-projeção)  
+- [🌐 Endpoints - Insomnia](#-endpoints---insomnia)  
+- [👥 Autores](#-autores)  
 
 ---
 
@@ -134,9 +152,39 @@ GET /reviews?page=0&size=10&sort=rating,desc
 
 ---
 
-## ▶️ Como executar
+## 🌐 Endpoints - Insomnia
+Siga os passos abaixo para abrir o arquivo de Teste dos Endpoints no seu aplicativo Insomnia:
 
-> Em atualiização.
+### ✅ Passos para execução
+
+1. **Baixe o arquivo do drive pelo link:**
+   <a href="https://drive.google.com/file/d/1Y2G4aUXG9kgjkACH9bXIWuoKIdraN_bY/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Clique aqui para baixar o arquivo de teste.</a>  
+<br/>
+
+2. **Abra o arquivo no Insomnia.**  
+   2.1 - Após baixar o arquivo abra o Insomnia.
+   <br/>
+   
+   2.2 - Clique em **Import**:
+   <br/>
+   <img src="https://res.cloudinary.com/dt26mfzpw/image/upload/v1774619071/insomnia-print_gaa1p1.png" width="100%" height="800">
+   <br/>
+   
+   2.3 - Adicione o arquivo e depois clique em **Scan**:
+   <br/>
+   <img src="https://res.cloudinary.com/dt26mfzpw/image/upload/v1774619073/insomnia-print2_nipkyw.png" width="100%" height="800">
+   <br/>
+   
+   2.4 - Verifique se o arquivo está correto e clique em **Import**:
+   <br/>
+   <img src="https://res.cloudinary.com/dt26mfzpw/image/upload/v1774620799/insomnia-print3_rbuwkc.png" width="100%" height="800">
+   <br/>
+<br/>
+
+3. **Faça os testes dos Endpoints.**
+   <br/>
+   <img src="https://res.cloudinary.com/dt26mfzpw/image/upload/v1777551261/endpoints-test_o2qmhu.png" width="100%" height="800"> 
+<br/>
 
 ---
 
