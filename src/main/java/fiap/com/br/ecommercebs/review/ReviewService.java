@@ -6,6 +6,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -30,11 +32,9 @@ public class ReviewService {
         return toResponse(saved);
     }
 
-    public List<ReviewResponse> findAll() {
-        return repository.findAll()
-                .stream()
-                .map(this::toResponse)
-                .toList();
+    public Page<ReviewResponse> findAll(Pageable pageable) {
+        return repository.findAll(pageable)
+                .map(this::toResponse);
     }
 
     public ReviewResponse findById(Long id) {
@@ -59,18 +59,14 @@ public class ReviewService {
         repository.delete(review);
     }
 
-    public List<ReviewResponse> findByRating(Integer rating) {
-        return repository.findByRating(rating)
-                .stream()
-                .map(this::toResponse)
-                .toList();
+    public Page<ReviewResponse> findByRating(Integer rating, Pageable pageable) {
+        return repository.findByRating(rating, pageable)
+                .map(this::toResponse);
     }
 
-    public List<ReviewResponse> findByOrderId(Long orderId) {
-        return repository.findByOrderId(orderId)
-                .stream()
-                .map(this::toResponse)
-                .toList();
+    public Page<ReviewResponse> findByOrderId(Long orderId, Pageable pageable) {
+        return repository.findByOrderId(orderId, pageable)
+                .map(this::toResponse);
     }
 
     private ReviewResponse toResponse(Review review) {

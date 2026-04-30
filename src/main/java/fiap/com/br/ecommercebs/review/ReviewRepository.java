@@ -1,12 +1,12 @@
 package fiap.com.br.ecommercebs.review;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-
-import java.util.List;
 
 public interface ReviewRepository extends JpaRepository<Review, Long> {
 
-    List<Review> findByRating(Integer rating);
+    Page<Review> findByRating(Integer rating, Pageable pageable);
 
-    List<Review> findByOrderId(Long orderId);
+    Page<Review> findByOrderId(Long orderId, Pageable pageable);
 }
