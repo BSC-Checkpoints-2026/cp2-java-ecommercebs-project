@@ -18,6 +18,6 @@ public record ReviewRequest(
     LocalDate reviewDate,
 
     @NotNull
-    Long order
+    Long orderId
 ) {
 }
