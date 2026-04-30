@@ -54,6 +54,11 @@ public class ReviewService {
         return toResponse(repository.save(review));
     }
 
+    public void delete(Long id) {
+        Review review = findReviewById(id);
+        repository.delete(review);
+    }
+
     private ReviewResponse toResponse(Review review) {
         return new ReviewResponse(
                 review.getId(),
