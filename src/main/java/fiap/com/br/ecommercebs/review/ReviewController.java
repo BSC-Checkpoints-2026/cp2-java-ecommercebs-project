@@ -32,4 +32,9 @@ public class ReviewController {
     public ReviewResponse update(@RequestBody @Valid ReviewRequest review, @PathVariable Long id) {
         return service.update(review, id);
     }
+
+    @DeleteMapping("{id}")
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
 }
